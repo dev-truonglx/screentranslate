@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+
+    <title>Screen Translator — Instant Screen, OCR, Video &amp; Manga Translation</title>
+    <meta
+      name="description"
+      content="Fast, lightweight, ad-free desktop translator for Windows 10 & 11. Translate selected text, local OCR regions, live video subtitles, manga bubbles, and game chat instantly."
+    />
+    <meta property="og:title" content="Screen Translator — Instant Screen, OCR, Video & Manga Translation" />
+    <meta
+      property="og:description"
+      content="Translate selected text, local OCR regions, live video subtitles, manga bubbles, and game chat on Windows 10 & 11."
+    />
+    <meta property="og:image" content="./media/03-translation-popup.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="./media/app-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#">
+          <img
+            class="brand-logo"
+            src="./media/app-icon.png"
+            alt=""
+            width="32"
+            height="32"
+          />
+          <span>Screen Translator</span>
+          <span class="version-pill">v3.3.1</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#pro-demos" data-i18n="navProDemos">PRO Demos</a>
+          <a href="#features" data-i18n="navFeatures">Features</a>
+          <a href="#pricing" data-i18n="navPricing">Free vs PRO</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="vi" aria-pressed="false">VI</button>
+          </div>
+
+          <button type="button" id="theme-toggle" class="theme-toggle">
+            <span class="icon-dark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+            <span class="icon-dark sr-only" data-i18n="switchToDark">Switch to dark theme</span>
+            <span class="icon-light" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            </span>
+            <span class="icon-light sr-only" data-i18n="switchToLight">Switch to light theme</span>
+          </button>
+
+          <a class="btn btn-primary btn-sm header-cta" href="#download" data-i18n="navDownload">
+            Download Free
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="hero-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-i18n="heroBadge">Windows 10 &amp; 11 · v3.3.1 · Zero Ads</span>
+              </span>
+
+              <h1 class="hero-title" data-i18n="heroTitle">
+                Translate anything on your screen — without switching windows.
+              </h1>
+
+              <p class="hero-subtitle" data-i18n="heroSubtitle">
+                Highlight text, capture any OCR region, watch foreign videos with live dual subtitles,
+                read manga in-place, or follow game chat in real time. Native, private, and built for speed.
+              </p>
+
+              <div class="hero-ctas" id="download">
+                <a
+                  class="btn btn-primary"
+                  href="https://apps.microsoft.com/detail/9PF5HJKN9ZNC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3h9v9H2V3zm11 0h9v9h-9V3zM2 14h9v9H2v-9zm11 0h9v9h-9v-9z" />
+                  </svg>
+                  <span data-i18n="heroCtaWin">Get on Microsoft Store</span>
+                </a>
+
+                <a class="btn btn-secondary" href="#pricing" data-i18n="heroCtaPro">
+                  Try PRO (30 Free Turns)
+                </a>
+              </div>
+
+              <ul class="hero-trust">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="heroTrust1">100% On-Device OCR</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="heroTrust2">No Account Required</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span data-i18n="heroTrust3">One-Time PRO Unlock</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-frame">
+                <button
+                  type="button"
+                  id="hero-preview-trigger"
+                  class="hero-frame-trigger"
+                  data-lightbox-src="./media/03-translation-popup.png"
+                  data-lightbox-title="Instant Popup"
+                  data-lightbox-caption="Highlight text anywhere and press Alt + Shift + A for a crisp popup beside your cursor."
+                >
+                  <img
+                    id="hero-preview-img"
+                    class="hero-frame-img"
+                    src="./media/03-translation-popup.png"
+                    alt="Screen Translator instant translation popup"
+                    width="1920"
+                    height="1080"
+                    fetchpriority="high"
+                  />
+                  <span class="zoom-pill" data-i18n="clickToZoom">Click image to inspect full size</span>
+                </button>
+              </div>
+
+              <div class="hero-switcher">
+                <div class="hero-tabs" role="tablist" aria-label="Hero preview">
+                  <button type="button" class="hero-tab" role="tab" data-hero-tab="popup" aria-selected="true" data-i18n="heroTabPopup">
+                    Instant Popup
+                  </button>
+                  <button type="button" class="hero-tab" role="tab" data-hero-tab="slack" aria-selected="false" data-i18n="heroTabSlack">
+                    Slack &amp; Chat
+                  </button>
+                  <button type="button" class="hero-tab" role="tab" data-hero-tab="ocr" aria-selected="false" data-i18n="heroTabOcr">
+                    Screen OCR
+                  </button>
+                </div>
+                <p id="hero-preview-caption" class="hero-caption" data-i18n="heroCaptionPopup">
+                  Highlight text anywhere and press Alt + Shift + A for a crisp popup beside your cursor.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hotkey-strip" aria-label="Global hotkeys">
+            <div class="hotkey-chip">
+              <span class="hotkey-label" data-i18n="hkText">Text Popup</span>
+              <kbd>Alt + Shift + A</kbd>
+            </div>
+            <div class="hotkey-chip">
+              <span class="hotkey-label" data-i18n="hkOcr">Screen OCR</span>
+              <kbd>Alt + Shift + S</kbd>
+            </div>
+            <div class="hotkey-chip hotkey-chip--pro">
+              <span class="hotkey-label" data-i18n="hkVideo">Live Video</span>
+              <kbd>Alt + Shift + V</kbd>
+            </div>
+            <div class="hotkey-chip hotkey-chip--pro">
+              <span class="hotkey-label" data-i18n="hkManga">Manga In-Place</span>
+              <kbd>Alt + Shift + M</kbd>
+            </div>
+            <div class="hotkey-chip hotkey-chip--pro">
+              <span class="hotkey-label" data-i18n="hkChat">Rolling Chat</span>
+              <kbd>Alt + Shift + C</kbd>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRO INTERACTIVE VIDEO & FEATURE DEMOS -->
+      <section class="section section-alt" id="pro-demos" aria-labelledby="pro-demos-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow eyebrow--pro" data-i18n="proSectionEyebrow">Screen Translator PRO</span>
+            <h2 class="section-title" id="pro-demos-heading" data-i18n="proSectionTitle">
+              Real-time translation built for video, manga, games &amp; AI workflows
+            </h2>
+            <p class="section-subtitle" data-i18n="proSectionSubtitle">
+              Every installation includes 30 free PRO trial turns so you can test every PRO mode on your own content before unlocking permanently.
+            </p>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="PRO modes">
+            <button type="button" class="demo-tab" role="tab" data-demo-tab="video" aria-selected="true" data-i18n="tabVideoLabel">
+              Live Video Subtitles
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-demo-tab="manga" aria-selected="false" data-i18n="tabMangaLabel">
+              Manga In-Place
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-demo-tab="chat" aria-selected="false" data-i18n="tabChatLabel">
+              Rolling Chat Log
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-demo-tab="ai" aria-selected="false" data-i18n="tabAiLabel">
+              BYOK AI &amp; Glossary
+            </button>
+          </div>
+
+          <div class="demo-stage reveal">
+            <!-- Panel 1: Live Video -->
+            <div class="demo-panel" role="tabpanel" data-demo-panel="video">
+              <div class="demo-media">
+                <video
+                  controls
+                  loading="lazy"
+                  preload="metadata"
+                  muted
+                  loop
+                  playsinline
+                  width="1200"
+                  height="800"
+                  poster="./media/09-pro-video-watch-ja-vi.png"
+                >
+                  <source src="./media/12-pro-video-watch-ja-vi.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="demo-info">
+                <span class="pro-pill" data-i18n="demoVideoBadge">PRO · Alt + Shift + V</span>
+                <h3 data-i18n="demoVideoTitle">Cinematic Live Subtitle Bar for Any Video</h3>
+                <p data-i18n="demoVideoDesc">
+                  Lock onto any hardsub or caption region and translate in real time. Features a 2-tier Smart Anchor bar, Dual-Sub toggle, Click-through mode so you never block playback controls, and optional offline PP-OCRv5 for stylized fonts.
+                </p>
+                <ul class="check-list check-list--pro">
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoVideoP1">Smart Anchor automatically positions subtitles above or below original captions</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoVideoP2">Dual-Sub bilingual mode + Click-through overlay for distraction-free viewing</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoVideoP3">Optional offline PP-OCRv5 pack (~21 MB) handles outlines, shadows &amp; game UI</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoVideoP4">Windows 11 Live Captions Bridge translates DRM streams via UI Automation — no mic needed</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 2: Manga -->
+            <div class="demo-panel" role="tabpanel" data-demo-panel="manga" hidden>
+              <div class="demo-media">
+                <button
+                  type="button"
+                  class="hero-frame-trigger"
+                  data-lightbox-src="./media/08-pro-manga-inplace-ja-vi.png"
+                  data-lightbox-title="Manga In-Place Overlay"
+                  data-lightbox-caption="Offline Manga OCR ONNX + local MI-GAN AI Inpainting translates speech bubbles directly on the page."
+                >
+                  <img
+                    src="./media/08-pro-manga-inplace-ja-vi.png"
+                    alt="Manga In-Place OCR and MI-GAN Inpainting overlay"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                  />
+                  <span class="zoom-pill" data-i18n="clickToZoom">Click image to inspect full size</span>
+                </button>
+              </div>
+              <div class="demo-info">
+                <span class="pro-pill" data-i18n="demoMangaBadge">PRO · Alt + Shift + M</span>
+                <h3 data-i18n="demoMangaTitle">Translate Manga &amp; Webtoons Right Over the Page</h3>
+                <p data-i18n="demoMangaDesc">
+                  Read Japanese manga and vertical webtoons naturally. Offline Manga OCR ONNX reads vertical tategaki text and strips furigana, while local MI-GAN AI Inpainting cleanly blends speech-bubble backgrounds before rendering translated text in place.
+                </p>
+                <ul class="check-list check-list--pro">
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoMangaP1">Dedicated vertical Japanese (tategaki) Manga OCR ONNX running 100% locally</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoMangaP2">Local MI-GAN AI Inpainting erases original lettering cleanly without cloud uploads</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoMangaP3">Scroll-through Watch Mode updates bubbles automatically as you scroll webtoons</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoMangaP4">Works alongside your custom Glossary so character names stay consistent</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 3: Rolling Chat -->
+            <div class="demo-panel" role="tabpanel" data-demo-panel="chat" hidden>
+              <div class="demo-media">
+                <button
+                  type="button"
+                  class="hero-frame-trigger"
+                  data-lightbox-src="./media/10-pro-rolling-chat-ja-vi.png"
+                  data-lightbox-title="Rolling Chat Log"
+                  data-lightbox-caption="Automatically translates only newly arriving lines in game chat, livestreams, and meetings."
+                >
+                  <img
+                    src="./media/13-pro-rolling-chat-ja-vi.gif"
+                    alt="Rolling Chat Log live translation demo"
+                    width="960"
+                    height="643"
+                    loading="lazy"
+                  />
+                  <span class="zoom-pill" data-i18n="clickToZoom">Click image to inspect full size</span>
+                </button>
+              </div>
+              <div class="demo-info">
+                <span class="pro-pill" data-i18n="demoChatBadge">PRO · Alt + Shift + C</span>
+                <h3 data-i18n="demoChatTitle">Rolling Chat Log for Games, Livestreams &amp; Meetings</h3>
+                <p data-i18n="demoChatDesc">
+                  Point at any fast-moving chat box in MMOs, Japanese servers, livestreams, or calls. Screen Translator tracks the region and automatically translates only newly arriving lines into a clean, pinnable log.
+                </p>
+                <ul class="check-list check-list--pro">
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoChatP1">Delta detection translates only new messages — fast and API-friendly</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoChatP2">Toggle original text, pin the window, or copy any translated line in one click</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoChatP3">Supports dozens of languages including full Right-to-Left (RTL) layout</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 4: BYOK AI & Glossary -->
+            <div class="demo-panel" role="tabpanel" data-demo-panel="ai" hidden>
+              <div class="demo-media">
+                <button
+                  type="button"
+                  class="hero-frame-trigger"
+                  data-lightbox-src="./media/11-pro-ai-glossary.png"
+                  data-lightbox-title="BYOK AI & Glossary Profiles"
+                  data-lightbox-caption="Connect Gemini, OpenAI, DeepSeek, Groq, or local Ollama with custom per-series Glossary rules."
+                >
+                  <img
+                    src="./media/11-pro-ai-glossary.png"
+                    alt="BYOK AI and Glossary settings screen"
+                    width="804"
+                    height="624"
+                    loading="lazy"
+                  />
+                  <span class="zoom-pill" data-i18n="clickToZoom">Click image to inspect full size</span>
+                </button>
+              </div>
+              <div class="demo-info">
+                <span class="pro-pill" data-i18n="demoAiBadge">PRO · BYOK + Glossary</span>
+                <h3 data-i18n="demoAiTitle">Bring-Your-Own-Key AI &amp; Custom Glossary Profiles</h3>
+                <p data-i18n="demoAiDesc">
+                  Connect your own API key from Google Gemini, OpenAI, DeepSeek, Groq, OpenRouter, or run 100% private local LLMs via Ollama, LM Studio, or SakuraLLM. Define per-series Glossary profiles to enforce character names and domain terms.
+                </p>
+                <ul class="check-list check-list--pro">
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoAiP1">Zero markup — pay your AI provider directly or run free local models</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoAiP2">Create unlimited Glossary profiles for RPGs, manga series, or technical docs</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span data-i18n="demoAiP3">Guided Onboarding Wizard downloads only the offline OCR packs you actually need</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-language & RTL Live Video Demo -->
+          <div class="workflow-strip reveal">
+            <div class="demo-info">
+              <span class="eyebrow" data-i18n="proSectionEyebrow">Screen Translator PRO</span>
+              <h3 data-i18n="workflowVideoTitle">Multi-language &amp; Right-to-Left (RTL) live subtitles</h3>
+              <p data-i18n="workflowVideoSub">
+                Watch real-time English-to-Arabic subtitle translation with native RTL alignment and Smart Anchor positioning.
+              </p>
+            </div>
+            <div class="workflow-video-wrap">
+              <video
+                controls
+                loading="lazy"
+                autoplay
+                loop
+                muted
+                playsinline
+                width="1200"
+                height="800"
+                poster="./media/09-pro-video-watch-en-ar.png"
+                preload="metadata"
+              >
+                <source src="./media/12-pro-video-watch-en-ar.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FREE CORE FEATURES BENTO -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow eyebrow--ok" data-i18n="freeEyebrow">Free Core — Forever, Zero Ads</span>
+            <h2 class="section-title" id="features-heading" data-i18n="freeTitle">
+              Everything you need for everyday translation is completely free
+            </h2>
+            <p class="section-subtitle" data-i18n="freeSubtitle">
+              No paywalls on core translation, no account signup, no background bloat. Lives quietly in your system tray until you press a hotkey.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-card--wide reveal">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6" />
+                  <path d="M4 14l6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="M22 22l-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat1Title">Instant Text Translation</h3>
+              <p data-i18n="feat1Desc">
+                Select text in any browser, editor, PDF, or chat app and press Alt + Shift + A (or click the floating icon). Powered by Google Translate, Microsoft Edge, and DeepL with automatic fallback.
+              </p>
+              <button
+                type="button"
+                class="bento-thumb-btn"
+                data-lightbox-src="./media/05-slack-translate-message.png"
+                data-lightbox-title="Instant Text Translation in Slack"
+                data-lightbox-caption="Highlight any message and press Alt + Shift + A for an instant popup translation."
+              >
+                <img
+                  src="./media/05-slack-translate-message.png"
+                  alt="Translating a Japanese message inside Slack"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+
+            <article class="bento-card bento-card--narrow reveal">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <rect x="7" y="7" width="10" height="10" rx="1" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat2Title">100% Local Screen OCR</h3>
+              <p data-i18n="feat2Desc">
+                Press Alt + Shift + S and drag over any image, scanned PDF, or locked UI. Uses native Windows Media OCR on-device — fast, offline, and zero extra install size.
+              </p>
+              <button
+                type="button"
+                class="bento-thumb-btn"
+                data-lightbox-src="./media/04-screen-ocr-select.png"
+                data-lightbox-title="On-Device Screen OCR Selection"
+                data-lightbox-caption="Drag-select any region on screen to recognize Japanese, Chinese, English, or Korean text locally."
+              >
+                <img
+                  src="./media/04-screen-ocr-select.png"
+                  alt="Selecting a Japanese PDF region for Screen OCR"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+
+            <article class="bento-card bento-card--narrow reveal">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat3Title">Works in Excel, Slack &amp; Every App</h3>
+              <p data-i18n="feat3Desc">
+                Translate spreadsheet cells, Slack threads, terminal errors, or design mockups without copying into a browser tab. Includes one-click Copy and OCR &amp; Copy.
+              </p>
+              <button
+                type="button"
+                class="bento-thumb-btn"
+                data-lightbox-src="./media/06-excel-translate-cell.png"
+                data-lightbox-title="Translate Spreadsheet Cells in Excel"
+                data-lightbox-caption="Translate cells and tables directly inside Excel without switching windows."
+              >
+                <img
+                  src="./media/06-excel-translate-cell.png"
+                  alt="Translating a cell inside Microsoft Excel"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+
+            <article class="bento-card bento-card--wide reveal">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat4Title">Private, Lightweight &amp; RTL Ready</h3>
+              <p data-i18n="feat4Desc">
+                Native Rust + Tauri architecture uses minimal RAM. Screenshots never leave your PC, zero ads, no sign-in, and full support for Arabic, Hebrew, Japanese, Korean, Chinese, and Vietnamese.
+              </p>
+              <button
+                type="button"
+                class="bento-thumb-btn"
+                data-lightbox-src="./media/07-pro-onboarding-packs.png"
+                data-lightbox-title="Modular Offline Packs"
+                data-lightbox-caption="Keep the core install tiny and download optional offline ONNX packs only if you need them."
+              >
+                <img
+                  src="./media/07-pro-onboarding-packs.png"
+                  alt="Onboarding wizard for modular offline OCR packs"
+                  width="812"
+                  height="632"
+                  loading="lazy"
+                />
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRM / LIVE CAPTIONS CALLOUT -->
+      <section class="section" aria-labelledby="drm-heading">
+        <div class="container">
+          <div class="callout-card reveal">
+            <div class="demo-info">
+              <span class="eyebrow" data-i18n="drmEyebrow">Built for Real-World Content</span>
+              <h2 class="section-title" id="drm-heading" data-i18n="drmTitle">
+                Windows 11 Live Captions Bridge — Even for DRM Streams
+              </h2>
+              <p class="section-subtitle" data-i18n="drmDesc">
+                Watching an unsubtitled lecture, live stream, or DRM-protected video? Enable the Windows 11 Live Captions Bridge (Win + Ctrl + L) to read live audio transcripts via Windows UI Automation and translate them in real time — without screen capture or microphone permissions.
+              </p>
+            </div>
+            <div class="callout-tags">
+              <span class="tag-pill" data-i18n="drmTag1">Works with DRM video</span>
+              <span class="tag-pill" data-i18n="drmTag2">No microphone access</span>
+              <span class="tag-pill" data-i18n="drmTag3">Zero screen capture needed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING: FREE VS PRO -->
+      <section class="section section-alt" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <span class="eyebrow" data-i18n="pricingEyebrow">Simple, Honest Pricing</span>
+            <h2 class="section-title" id="pricing-heading" data-i18n="pricingTitle">
+              Start Free. Upgrade Once to PRO — Keep It Forever.
+            </h2>
+            <p class="section-subtitle" data-i18n="pricingSubtitle">
+              No monthly subscriptions. Try every PRO feature with 30 included free trial turns before you decide.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Free Card -->
+            <article class="plan-card reveal">
+              <div class="plan-head">
+                <h3 class="plan-name" data-i18n="planFreeName">Free</h3>
+                <span class="plan-badge" data-i18n="planFreeBadge">Forever Free</span>
+              </div>
+              <div class="plan-price-row">
+                <span class="plan-price" data-i18n="planFreePrice">$0</span>
+              </div>
+              <p class="plan-note" data-i18n="planFreeNote">No ads · No account required</p>
+              <ul id="plan-free-list" class="check-list"></ul>
+              <div class="plan-actions">
+                <a
+                  class="btn btn-secondary"
+                  href="https://apps.microsoft.com/detail/9PF5HJKN9ZNC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="planFreeCta"
+                >
+                  Download Free
+                </a>
+              </div>
+            </article>
+
+            <!-- PRO Card -->
+            <article class="plan-card plan-card--pro reveal">
+              <div class="plan-head">
+                <h3 class="plan-name" data-i18n="planProName">Screen Translator PRO</h3>
+                <span class="plan-badge plan-badge--pro" data-i18n="planProBadge">One-Time Purchase · Lifetime</span>
+              </div>
+              <div class="plan-price-row">
+                <span class="plan-price" data-i18n="planProPrice">One-Time</span>
+                <span class="plan-price-sub" data-i18n="planProPriceSub">via Microsoft Store Add-on</span>
+              </div>
+              <p class="plan-note" data-i18n="planProNote">Pay once · No recurring subscription · Restore anytime</p>
+              <ul id="plan-pro-list" class="check-list check-list--pro"></ul>
+              <div class="plan-actions">
+                <a
+                  class="btn btn-pro"
+                  href="https://apps.microsoft.com/detail/9PF5HJKN9ZNC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="planProCta"
+                >
+                  Install &amp; Unlock PRO
+                </a>
+                <span class="plan-secondary-note" data-i18n="planProSecondary">
+                  Try 30 free turns inside the app first
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="table-wrap reveal">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="compColFeature">Capability</th>
+                  <th scope="col" data-i18n="compColFree">Free</th>
+                  <th scope="col" data-i18n="compColPro">PRO (One-Time)</th>
+                </tr>
+              </thead>
+              <tbody id="compare-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREENSHOT GALLERY -->
+      <section class="section" id="gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="galleryEyebrow">Real App Screenshots</span>
+            <h2 class="section-title" id="gallery-heading" data-i18n="galleryTitle">
+              See Screen Translator in action across real desktop workflows
+            </h2>
+            <p class="section-subtitle" data-i18n="galleryExpandHint">
+              Click any screenshot to view full resolution
+            </p>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid reveal"></div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION -->
+      <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="faq-wrap">
+            <div class="section-head section-head--center reveal">
+              <span class="eyebrow" data-i18n="faqEyebrow">Questions &amp; Answers</span>
+              <h2 class="section-title" id="faq-heading" data-i18n="faqTitle">
+                Frequently Asked Questions
+              </h2>
+            </div>
+
+            <div class="faq-toolbar">
+              <button
+                type="button"
+                id="faq-toggle-all"
+                class="btn btn-secondary btn-sm"
+                commandfor="faq-accordion"
+                command="--toggle-all"
+                aria-expanded="false"
+              >
+                <span class="expand" data-i18n="faqExpandAll">Expand all</span>
+                <span class="collapse" data-i18n="faqCollapseAll">Collapse all</span>
+              </button>
+            </div>
+
+            <div id="faq-accordion" class="accordion reveal"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="section" aria-labelledby="cta-heading">
+        <div class="container">
+          <div class="cta-banner reveal">
+            <img src="./media/app-icon.png" alt="" width="56" height="56" loading="lazy" />
+            <h2 id="cta-heading" data-i18n="ctaTitle">
+              Ready to break language barriers on your desktop?
+            </h2>
+            <p data-i18n="ctaSubtitle">
+              Install Screen Translator free today. Enjoy instant text &amp; local OCR forever, plus 30 free PRO turns to experience live video, manga, and AI translation.
+            </p>
+            <div class="hero-ctas">
+              <a
+                class="btn btn-primary"
+                href="https://apps.microsoft.com/detail/9PF5HJKN9ZNC"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="ctaWin"
+              >
+                Download on Microsoft Store
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="#pricing"
+                data-i18n="heroCtaPro"
+              >
+                Try PRO (30 Free Turns)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong data-i18n="footerCopyright">© 2026 Screen Translator. Built with Tauri &amp; Rust.</strong>
+          <p data-i18n="footerTagline">Fast, private, ad-free screen translation for Windows 10 &amp; 11.</p>
+        </div>
+
+        <ul class="footer-links">
+          <li>
+            <a
+              href="https://apps.microsoft.com/detail/9PF5HJKN9ZNC"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Microsoft Store
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/dev-truonglx/screentranslate/blob/main/PRIVACY_POLICY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="footerPrivacy"
+            >
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/dev-truonglx/screentranslate"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="footerGithub"
+            >
+              GitHub Repository
+            </a>
+          </li>
+          <li>
+            <a href="mailto:truonglx.dev@gmail.com" data-i18n="footerSupport">Support</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Native <dialog> Lightbox (Modern Web Guidance: dialog + animate-to-from-top-layer) -->
+    <dialog id="lightbox-dialog" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox-head">
+        <h1 id="lightbox-title" class="lightbox-title">Preview</h1>
+        <button type="button" id="lightbox-close" class="lightbox-close" autofocus aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </dialog>
+  </body>
+</html>
